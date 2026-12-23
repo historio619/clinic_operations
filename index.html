@@ -16,14 +16,14 @@ section{margin:18px 0;padding:20px;background:#ffffffed;border-radius:21px;box-s
 <aside id="rail"><svg width="45" height="45" viewBox="0 0 48 48" aria-label="루미엘"><path fill="#68438a" d="M5 5h10v20Q15 34 24 34H43V44H23Q5 44 5 26Z"/><path fill="#ab81c8" d="M31 1Q31 16 46 16Q31 16 31 31Q31 16 16 16Q31 16 31 1"/></svg><b>루미엘병원</b></aside>
 <main><header><h1 id="heading"></h1><div class="row" style="margin:0"><small id="stamp">루미엘병원　·　6월 18일　·　가상 데이터</small><button onclick="category=notices.find(x=>!x.read)?.category??category;statusFilter=2;go(2)" id="bell">알림 2</button></div></header>
 <nav><select id="branch" aria-label="지점"><option value="-1">전지점</option></select><div id="seg" class="seg"><button onclick="staff=false;draw()">지점</button><button onclick="staff=true;draw()">실장</button></div><select id="time" aria-label="집계 시점"><option>12시 기준</option><option>15시 기준</option><option>18시 기준</option><option selected>마감 기준</option></select><button onclick="window.print()">인쇄 · PDF</button></nav>
-<div id="view"></div><footer>루미엘병원은 포트폴리오용 가상 브랜드입니다. 모든 수치는 시뮬레이션이며 실제 병원과 연결되지 않습니다. 금액 단위는 만원입니다. 표는 좌우로 스크롤할 수 있습니다.</footer></main>
+<div id="view"></div><footer>루미엘병원은 포트폴리오용 가상 브랜드입니다. 지역명은 실제 지명이며 지점 구성은 가상입니다. 모든 수치는 시뮬레이션이며 실제 병원과 연결되지 않습니다. 금액 단위는 만원입니다. 표는 좌우로 스크롤할 수 있습니다.</footer></main>
 <script>
 const $=id=>document.getElementById(id), names=['실시간 현황','지점현황','공지','데일리 임원 보고','전지점 보고서','표시 설정'];
 const icons=['M3 20h18M3 15l6-6 4 4 8-9m-6 0h6v6','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18m-14 4h2m4 0h3','M3 6l5 5 4-7 4 7 5-5-2 12H5zM6 21h12','M4 5h16v16H4zM8 3v4m8-4v4M8 14l3 3 5-6','M2 7h20v13H2zM8 7V4h8v3M2 12l10 3 10-3M12 13v4','M3 6h18M3 12h18M3 18h18M7 4v4m9 2v4m-6 2v4'];
 const svg=p=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+p+'"/></svg>';
 names.forEach((n,i)=>$('rail').insertAdjacentHTML('beforeend','<button aria-label="'+n+'" title="'+n+'" onclick="go('+i+')">'+svg(icons[i])+'</button>'));
 let page=0,staff=false,unit=true;
-const places=['별빛','솔숲','물결','해온','새봄','달빛','여울','노을','하늘'];
+const places=['서울','인천','수원','성남','대전','광주','대구','울산','부산'];
 places.forEach((n,i)=>$('branch').add(new Option(n+'점',i)));
 const num=x=>x.toLocaleString('ko-KR'),money=x=>num(x)+(unit?'만':''),pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'—',rate=(x,y)=>'<span class="'+(x>=y?'hit':'low')+'">'+pct(x,y)+'</span>',gap=(x,y)=>x>=y?'—':'−'+money(y-x),round=Math.round;
 function records(t=$('time').selectedIndex,filter=+$('branch').value){

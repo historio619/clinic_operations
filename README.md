@@ -2,7 +2,7 @@
 
 [실시간 현황](https://historio619.github.io/clinic_operations/) · [지점현황](https://historio619.github.io/clinic_operations/?view=branch) · [데일리 임원 보고](https://historio619.github.io/clinic_operations/?view=daily) · [추이 그래프](https://historio619.github.io/clinic_operations/?view=trend) · [전지점 보고서](https://historio619.github.io/clinic_operations/?view=monthly)
 
-가상의 루미엘병원 9개 지점에서 매출을 확인하고 마감 보고를 작성한 뒤 월간 추이를 비교하는 운영 기획 포트폴리오입니다. 브랜드, 지점, 담당자, 실적과 공지는 모두 시연용입니다.
+가상의 루미엘병원 9개 지점에서 매출을 확인하고 마감 보고를 작성한 뒤 월간 추이를 비교하는 운영 기획 포트폴리오입니다. 실제 도시명을 활용해 서울·인천·수원·성남·대전·광주·대구·울산·부산의 9개 지점을 가상으로 구성했습니다. 병원과 담당자, 실적 및 공지는 모두 시연용입니다.
 
 ![실시간 현황](preview.png)
 
