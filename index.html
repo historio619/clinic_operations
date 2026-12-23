@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배송 운영실 | 지점별 목표 점검</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#162942;font:16px/1.55 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1080px;margin:auto;padding:26px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:#526985;font-size:13px;font-weight:bold;letter-spacing:.06em}header b{color:#174e93}h1{font-size:30px;letter-spacing:-1.2px;margin:20px 0 4px}p{margin:4px 0 15px}nav{margin:22px 0 14px}button,select{border-radius:7px;padding:9px 14px;font:inherit;font-size:14px;background:white;color:#162942;border:1px solid #ccd7e6;cursor:pointer}button[aria-pressed=true]{background:#183d70;color:white;border-color:#183d70}select{margin-left:8px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards div,article{border:1px solid #dbe3ed;background:white;border-radius:14px;padding:18px 20px}.cards strong{display:block;font-size:29px;letter-spacing:-1px;font-variant-numeric:tabular-nums}.cards div{font-size:14px;color:#536780}.cards strong{color:#152d4b}article{margin:14px 0}h2{font-size:18px;margin:0 0 10px}small,.note{font-size:13px;color:#536780}table{font-size:14px;width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid #e7ecf3}th{color:#5e7085;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:700}.bar{width:120px;height:8px;border-radius:5px;background:#e7edf6;display:inline-block;vertical-align:middle;margin-right:9px;overflow:hidden}.bar i{display:block;height:100%;background:#3377c4}.state{font-weight:700;color:#19715c}.low{color:#9c4c12}.hold{color:#983248}#report{background:#102b46;color:#fff;border:none}#report h2{color:#a8d8ff}#report p{margin:0}#report.pending{background:#662638}#report.pending h2{color:#ffe0cc}footer{font-size:13px;color:#526985}summary{cursor:pointer}details{margin-top:12px}.wrap{overflow:auto}label{font-size:14px}button:hover{outline:2px solid #99bbdd}
+@media(max-width:720px){main{padding:14px}.cards{grid-template-columns:1fr 1fr}.cards div,article{padding:12px}.cards strong{font-size:23px}h1{font-size:23px}button,select{padding:7px 8px}.bar{display:none}th,td{padding:9px 4px;font-size:13px}}
+</style>
+<main><header><b>PARCEL LAB　 /　 OPERATIONS</b><span>배송 거점 5곳　·　가상 데이터 실습</span></header>
+<h1>오늘 어디에 지원이 필요할까?</h1>
+<p class="note">당일 목표와 현재 시각까지의 목표를 나눠 봅니다. 단위는 배송 완료 건수입니다.</p>
+<nav><div><button data-index="0">12시</button> <button data-index="1">15시</button> <button data-index="2">18시</button></div><label>데이터 상태<select id="mode"><option value="ok">정상 집계</option><option value="missing">실적 한 곳 누락</option><option value="duplicate">한 곳 중복 수신</option><option value="zero">목표 0건</option></select></label></nav>
+<div aria-live="polite"><div class="cards" id="cards"></div>
+<article><div class="row"><h2>거점별 진행 상황</h2><small id="basis"></small></div>
+<div class="wrap"><table><thead><tr><th>거점</th><th>일목표</th><th>시점 목표</th><th>완료</th><th>시점 달성률</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" style="margin:12px 0 0">막대는 100%까지 표시하며 초과율은 숫자로 확인할 수 있습니다. 누락과 중복은 0건으로 바꾸지 않습니다.</p></article>
+<article id="report"><h2 id="title"></h2><p id="memo"></p></article></div>
+<footer>사람이 원인과 조치를 확인하는 연습용 화면입니다. 외부 전송이나 자동 배정은 없습니다.
+<details><summary>집계 규칙과 검증 기준</summary><p>시점 목표는 일목표의 30%, 65%, 100%입니다. 합계 달성률은 전체 완료 합계를 전체 시점 목표 합계로 나눕니다. 지점별 비율의 단순 평균과 다릅니다. 지원 검토 순서는 시점 목표에서 실제 완료를 뺀 건수가 큰 순서입니다.</p><p>실적이 없거나 동일 거점이 두 번 들어왔거나 목표가 0이면 해당 거점을 검토 대상으로 표시합니다. 정상 거점은 그대로 표시하되 전체 판단은 보류합니다. 가상 시나리오는 필터를 바꿔 초기화할 수 있습니다.</p></details></footer></main>
+<script>
+const base=[['오로라',400,125,290,422],['루나',600,168,315,552],['코멧',300,105,180,302],['솔라',500,142,350,560],['노바',200,51,145,204]];
+const byId=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ko-KR');
+const pct=(a,b)=>b>0?(a*100/b).toFixed(1)+'%':'—';
+let current=1;
+function model(i,mode){
+ const copy=base.map(([name,goal,...values])=>({name,goal,actual:values[i]}));
+ if(mode==='missing')copy[1].actual=null;
+ if(mode==='duplicate')copy.push({...copy[1]});
+ if(mode==='zero')copy[1].goal=0;
+ const rows=base.map(([name])=>{
+   const matches=copy.filter(x=>x.name===name);
+   const {goal,actual}=matches[0];
+   const error=matches.length!==1?'중복':actual===null?'누락':goal===0?'목표 확인':'';
+   const due=Math.round(goal*[.3,.65,1][i]);
+   return {name,goal,actual,due,error,gap:due-actual};
+ });
+ const valid=rows.filter(x=>!x.error);
+ const sum=k=>valid.reduce((n,x)=>n+x[k],0);
+ const lag=valid.filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap);
+ return {rows,valid,lag,done:sum('actual'),goal:sum('goal'),due:sum('due'),hold:valid.length!==rows.length};
+}
+function render(){
+ const {rows,valid,lag,done,goal,due,hold}=model(current,byId('mode').value);
+ const hour=[12,15,18][current];
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+ byId('basis').textContent=hour+'시 기준　·　일목표의 '+[30,65,100][current]+'%';
+ byId('cards').innerHTML=[['당일 목표 진척률',hold?'—':pct(done,goal)],['시점 목표 달성률',hold?'—':pct(done,due)],['시점 목표 미달',hold?'보류':lag.length+'곳'],['검증된 거점',valid.length+' / '+rows.length]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
+ byId('rows').innerHTML=rows.map(x=>'<tr><td>'+x.name+'</td><td>'+fmt(x.goal)+'</td><td>'+fmt(x.due)+'</td><td>'+(x.error?'—':fmt(x.actual))+'</td><td>'+(x.error?'—':'<span class="bar"><i style="width:'+Math.min(100,x.actual*100/x.due)+'%"></i></span>'+pct(x.actual,x.due))+'</td><td class="state '+(x.error?'hold':x.gap>0?'low':'')+'">'+(x.error||(x.gap>0?'미달 '+fmt(x.gap):'달성'))+'</td></tr>').join('');
+ byId('report').className=hold?'pending':'';
+ byId('title').textContent=hold?'전체 판단 보류':'운영 보고 초안 · 규칙 기반';
+ const err=rows.find(x=>x.error);
+ byId('memo').textContent=hold?err.name+' 거점의 '+err.error+' 상태를 먼저 확인하세요. 정상 거점의 실적은 보존했습니다.':hour+'시 전체 '+fmt(done)+'건 / 목표 '+fmt(due)+'건. '+(lag.length?'목표에 못 미친 '+lag.length+'곳의 부족분 합계는 '+fmt(lag.reduce((v,x)=>v+x.gap,0))+'건입니다. '+lag[0].name+' 거점의 '+lag[0].gap+'건 차이부터 현장에 확인하세요.':'모든 거점이 목표에 도달했습니다.');
+}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{current=i;render()});
+byId('mode').onchange=render;render();
+</script></html>
