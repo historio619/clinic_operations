@@ -1,56 +1,94 @@
-<!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>배송 운영실 | 지점별 목표 점검</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>루미엘병원 · 운영 워크스페이스</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#162942;font:16px/1.55 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1080px;margin:auto;padding:26px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:#526985;font-size:13px;font-weight:bold;letter-spacing:.06em}header b{color:#174e93}h1{font-size:30px;letter-spacing:-1.2px;margin:20px 0 4px}p{margin:4px 0 15px}nav{margin:22px 0 14px}button,select{border-radius:7px;padding:9px 14px;font:inherit;font-size:14px;background:white;color:#162942;border:1px solid #ccd7e6;cursor:pointer}button[aria-pressed=true]{background:#183d70;color:white;border-color:#183d70}select{margin-left:8px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cards div,article{border:1px solid #dbe3ed;background:white;border-radius:14px;padding:18px 20px}.cards strong{display:block;font-size:29px;letter-spacing:-1px;font-variant-numeric:tabular-nums}.cards div{font-size:14px;color:#536780}.cards strong{color:#152d4b}article{margin:14px 0}h2{font-size:18px;margin:0 0 10px}small,.note{font-size:13px;color:#536780}table{font-size:14px;width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid #e7ecf3}th{color:#5e7085;font-weight:600}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:700}.bar{width:120px;height:8px;border-radius:5px;background:#e7edf6;display:inline-block;vertical-align:middle;margin-right:9px;overflow:hidden}.bar i{display:block;height:100%;background:#3377c4}.state{font-weight:700;color:#19715c}.low{color:#9c4c12}.hold{color:#983248}#report{background:#102b46;color:#fff;border:none}#report h2{color:#a8d8ff}#report p{margin:0}#report.pending{background:#662638}#report.pending h2{color:#ffe0cc}footer{font-size:13px;color:#526985}summary{cursor:pointer}details{margin-top:12px}.wrap{overflow:auto}label{font-size:14px}button:hover{outline:2px solid #99bbdd}
-@media(max-width:720px){main{padding:14px}.cards{grid-template-columns:1fr 1fr}.cards div,article{padding:12px}.cards strong{font-size:23px}h1{font-size:23px}button,select{padding:7px 8px}.bar{display:none}th,td{padding:9px 4px;font-size:13px}}
+@font-face{font-family:P;src:url(PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(105deg,#e2d3ef,#f7f5fb 85%) fixed;color:#232638;font:16px/1.5 P,Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+aside{position:fixed;left:14px;top:14px;bottom:14px;width:78px;background:#ffffff87;border:1px solid white;border-radius:22px;padding:12px 7px;text-align:center;box-shadow:0 10px 25px #4c276210;z-index:4}
+aside b{font-size:12px;color:#623f81;display:block;margin:-4px 0 24px}svg{vertical-align:middle}button,select,textarea,input{font:inherit;color:inherit;border:0;border-radius:12px;background:white;padding:10px 16px;cursor:pointer}button{font-weight:700;color:#62467b}button:hover,select:hover{box-shadow:0 0 0 2px #ac91c9}aside button{display:block;width:100%;background:transparent;margin:8px auto;padding:12px 0;position:relative}aside button:hover:after,aside button:focus-visible:after{content:attr(title);position:absolute;left:110%;background:#452b60;color:white;padding:6px 12px;border-radius:8px;white-space:nowrap;top:7px}
+.active,.primary{background:linear-gradient(120deg,#9f83bb,#654184);color:white;box-shadow:0 4px 11px #59288633}
+main{max-width:1390px;margin:auto;padding:20px 34px 60px 120px}header,.row,nav,.seg{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.6px}small,footer{color:#6a5c79;font-size:14px}nav{margin:22px 0;flex-wrap:wrap}nav select,.seg{flex:1;min-width:160px;font-weight:700;color:#543867;height:50px}.seg{background:#fff;padding:4px;border-radius:15px;gap:3px}.seg button{flex:1;padding:8px 0}
+section{margin:18px 0;padding:20px;background:#ffffffed;border-radius:21px;box-shadow:0 8px 25px #5027690a;break-inside:avoid}.row{margin-bottom:14px}.row button{font-size:14px;padding:8px 11px}.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid #e4dfea}th,td:first-child{text-align:center;font-weight:700}th{background:#6a498d;color:white;font-size:15px}th.alt{background:#4e326c}tbody tr:nth-child(odd){background:#f0eaf6}tbody tr:nth-child(even){background:white}tbody tr:hover{background:#e6d8f2}td:first-child,th:first-child{position:sticky;left:0;border-right:1px solid #d9cee4}td:first-child{background:#f9f7fc}thead tr+tr th:first-child{position:static}tfoot td,tfoot td:first-child{background:#fff1dd;font-weight:800}td:nth-child(3){font-weight:750}.hit{color:#bb2339;font-weight:800}.low{color:#396492;font-weight:750}p{padding:8px 0}footer{padding:10px}textarea,input{display:block;width:100%;border:1px solid #d7cbe4;margin:10px 0;cursor:text}textarea{min-height:145px;line-height:1.7}details{padding:12px;border-bottom:1px solid #eee}summary{cursor:pointer;font-weight:700}.tag{background:#efe5fa;color:#69478c;padding:6px 10px;border-radius:12px;font-weight:700;font-size:13px}
+@media(max-width:850px){aside{position:sticky;top:0;left:0;width:100%;height:62px;display:flex;align-items:center;background:#f5effb;border-radius:0;padding:5px}aside b,aside button:hover:after{display:none}aside>svg{flex:none}aside button{margin:0}main{padding:14px}nav{gap:8px;margin:14px 0}nav select,.seg{min-width:42%;font-size:14px}section{padding:12px;margin:12px 0}h1{font-size:25px}h2{font-size:18px}th,td{font-size:14px;padding:9px}header{gap:6px}small{font-size:12px}}
+@media print{aside,nav,button,footer{display:none}main,section{padding:0}table{font-size:11px}td,th{padding:4px;font-size:11px}*{print-color-adjust:exact}.scroll{overflow:visible}textarea{height:280px} @page{size:landscape}}
 </style>
-<main><header><b>PARCEL LAB　 /　 OPERATIONS</b><span>배송 거점 5곳　·　가상 데이터 실습</span></header>
-<h1>오늘 어디에 지원이 필요할까?</h1>
-<p class="note">당일 목표와 현재 시각까지의 목표를 나눠 봅니다. 단위는 배송 완료 건수입니다.</p>
-<nav><div><button data-index="0">12시</button> <button data-index="1">15시</button> <button data-index="2">18시</button></div><label>데이터 상태<select id="mode"><option value="ok">정상 집계</option><option value="missing">실적 한 곳 누락</option><option value="duplicate">한 곳 중복 수신</option><option value="zero">목표 0건</option></select></label></nav>
-<div aria-live="polite"><div class="cards" id="cards"></div>
-<article><div class="row"><h2>거점별 진행 상황</h2><small id="basis"></small></div>
-<div class="wrap"><table><thead><tr><th>거점</th><th>일목표</th><th>시점 목표</th><th>완료</th><th>시점 달성률</th><th>상태</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="note" style="margin:12px 0 0">막대는 100%까지 표시하며 초과율은 숫자로 확인할 수 있습니다. 누락과 중복은 0건으로 바꾸지 않습니다.</p></article>
-<article id="report"><h2 id="title"></h2><p id="memo"></p></article></div>
-<footer>사람이 원인과 조치를 확인하는 연습용 화면입니다. 외부 전송이나 자동 배정은 없습니다.
-<details><summary>집계 규칙과 검증 기준</summary><p>시점 목표는 일목표의 30%, 65%, 100%입니다. 합계 달성률은 전체 완료 합계를 전체 시점 목표 합계로 나눕니다. 지점별 비율의 단순 평균과 다릅니다. 지원 검토 순서는 시점 목표에서 실제 완료를 뺀 건수가 큰 순서입니다.</p><p>실적이 없거나 동일 거점이 두 번 들어왔거나 목표가 0이면 해당 거점을 검토 대상으로 표시합니다. 정상 거점은 그대로 표시하되 전체 판단은 보류합니다. 가상 시나리오는 필터를 바꿔 초기화할 수 있습니다.</p></details></footer></main>
+<aside id="rail"><svg width="45" height="45" viewBox="0 0 48 48" aria-label="루미엘"><path fill="#68438a" d="M5 5h10v20Q15 34 24 34H43V44H23Q5 44 5 26Z"/><path fill="#ab81c8" d="M31 1Q31 16 46 16Q31 16 31 31Q31 16 16 16Q31 16 31 1"/></svg><b>루미엘병원</b></aside>
+<main><header><h1 id="heading"></h1><div class="row" style="margin:0"><small>루미엘병원　·　6월 18일　·　가상 데이터</small><button onclick="go(2)" id="bell">알림 2</button></div></header>
+<nav><select id="branch" aria-label="지점"><option value="-1">전지점</option></select><div id="seg" class="seg"><button onclick="staff=false;draw()">지점</button><button onclick="staff=true;draw()">실장</button></div><select id="time" aria-label="집계 시점"><option>12시 기준</option><option>15시 기준</option><option>18시 기준</option><option selected>마감 기준</option></select><button onclick="window.print()">인쇄 · PDF</button></nav>
+<div id="view"></div><footer>루미엘병원은 포트폴리오용 가상 브랜드입니다. 모든 수치는 시뮬레이션이며 실제 병원과 연결되지 않습니다. 금액 단위는 만원입니다. 표는 좌우로 스크롤할 수 있습니다.</footer></main>
 <script>
-const base=[['오로라',400,125,290,422],['루나',600,168,315,552],['코멧',300,105,180,302],['솔라',500,142,350,560],['노바',200,51,145,204]];
-const byId=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString('ko-KR');
-const pct=(a,b)=>b>0?(a*100/b).toFixed(1)+'%':'—';
-let current=1;
-function model(i,mode){
- const copy=base.map(([name,goal,...values])=>({name,goal,actual:values[i]}));
- if(mode==='missing')copy[1].actual=null;
- if(mode==='duplicate')copy.push({...copy[1]});
- if(mode==='zero')copy[1].goal=0;
- const rows=base.map(([name])=>{
-   const matches=copy.filter(x=>x.name===name);
-   const {goal,actual}=matches[0];
-   const error=matches.length!==1?'중복':actual===null?'누락':goal===0?'목표 확인':'';
-   const due=Math.round(goal*[.3,.65,1][i]);
-   return {name,goal,actual,due,error,gap:due-actual};
- });
- const valid=rows.filter(x=>!x.error);
- const sum=k=>valid.reduce((n,x)=>n+x[k],0);
- const lag=valid.filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap);
- return {rows,valid,lag,done:sum('actual'),goal:sum('goal'),due:sum('due'),hold:valid.length!==rows.length};
+const $=id=>document.getElementById(id), names=['실시간 현황','지점현황','공지','데일리 임원 보고','전지점 보고서','표시 설정'];
+const icons=['M3 20h18M3 15l6-6 4 4 8-9m-6 0h6v6','M3 5h18v16H3zM7 3v5m10-5v5M3 11h18m-14 4h2m4 0h3','M3 6l5 5 4-7 4 7 5-5-2 12H5zM6 21h12','M4 5h16v16H4zM8 3v4m8-4v4M8 14l3 3 5-6','M2 7h20v13H2zM8 7V4h8v3M2 12l10 3 10-3M12 13v4','M3 6h18M3 12h18M3 18h18M7 4v4m9 2v4m-6 2v4'];
+const svg=p=>'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+p+'"/></svg>';
+names.forEach((n,i)=>$('rail').insertAdjacentHTML('beforeend','<button aria-label="'+n+'" title="'+n+'" onclick="go('+i+')">'+svg(icons[i])+'</button>'));
+let page=0,staff=false,unit=true;
+const places=['별빛','솔숲','물결','해온','새봄','달빛','여울','노을','하늘'];
+places.forEach((n,i)=>$('branch').add(new Option(n+'점',i)));
+const num=x=>x.toLocaleString('ko-KR'),money=x=>num(x)+(unit?'만':''),pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'—',rate=(x,y)=>'<span class="'+(x>=y?'hit':'low')+'">'+pct(x,y)+'</span>',gap=(x,y)=>x>=y?'—':'−'+money(y-x),round=Math.round;
+function records(){
+ const t=$('time').selectedIndex;
+ return places.flatMap((n,i)=>[0,1].map(j=>{
+ const k=2*i+j,goal=[1650,1800,1350,1950,1250,1600,1450,1100,1550][i],g=j?goal-round(goal*.57):round(goal*.57),h1=round(g*.22),h2=round(g*.49)-h1,h3=round(g*.78)-h1-h2,h4=g-h1-h2-h3,due=[h1,h1+h2,h1+h2+h3,g][t],a=round(g*[1.08,.82,1.16,.64,.92,.87,1.03,.74,1.21][i]*([.20,.44,.76,1][t]+(k%5-2)*.025)),m=g*25,prev=round(m*[.72,.55,.67,.59,.62,.71,.58,.56,.66][i]),c=prev+a,f=round(c*25/15),sales=Math.floor(a/175),vis=round(a/(24+k%9)),consult=round(vis*.82);
+ return {i,h1,h2,h3,h4,n:n+' '+(j?'B':'A'),g,due,a,m,c,f,last:round(m*(.85+k%6*.05)),s:round(a*(.22+k%4*.08)),sc:round(prev*(.29+k%3*.05))+round(a*(.22+k%4*.08)),p:round(a*(.32+k%3*.07)),pc:round(prev*.4)+round(a*(.32+k%3*.07)),sales,y:3+k%5,total:45+2*k+sales,target:110+k,vis,consult,first:round(consult*.65),ref:round(consult*.13),out:round(vis*.24),add:round(vis*.12),lost:round(consult*(.08+.04*(k%4))),ticket:round(consult*(.58+.06*(k%5))),r:round(c*.012),rc:3+k%6};
+ })).filter(x=>$('branch').value==-1||x.i==$('branch').value)
 }
-function render(){
- const {rows,valid,lag,done,goal,due,hold}=model(current,byId('mode').value);
- const hour=[12,15,18][current];
- document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
- byId('basis').textContent=hour+'시 기준　·　일목표의 '+[30,65,100][current]+'%';
- byId('cards').innerHTML=[['당일 목표 진척률',hold?'—':pct(done,goal)],['시점 목표 달성률',hold?'—':pct(done,due)],['시점 목표 미달',hold?'보류':lag.length+'곳'],['검증된 거점',valid.length+' / '+rows.length]].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('');
- byId('rows').innerHTML=rows.map(x=>'<tr><td>'+x.name+'</td><td>'+fmt(x.goal)+'</td><td>'+fmt(x.due)+'</td><td>'+(x.error?'—':fmt(x.actual))+'</td><td>'+(x.error?'—':'<span class="bar"><i style="width:'+Math.min(100,x.actual*100/x.due)+'%"></i></span>'+pct(x.actual,x.due))+'</td><td class="state '+(x.error?'hold':x.gap>0?'low':'')+'">'+(x.error||(x.gap>0?'미달 '+fmt(x.gap):'달성'))+'</td></tr>').join('');
- byId('report').className=hold?'pending':'';
- byId('title').textContent=hold?'전체 판단 보류':'운영 보고 초안 · 규칙 기반';
- const err=rows.find(x=>x.error);
- byId('memo').textContent=hold?err.name+' 거점의 '+err.error+' 상태를 먼저 확인하세요. 정상 거점의 실적은 보존했습니다.':hour+'시 전체 '+fmt(done)+'건 / 목표 '+fmt(due)+'건. '+(lag.length?'목표에 못 미친 '+lag.length+'곳의 부족분 합계는 '+fmt(lag.reduce((v,x)=>v+x.gap,0))+'건입니다. '+lag[0].name+' 거점의 '+lag[0].gap+'건 차이부터 현장에 확인하세요.':'모든 거점이 목표에 도달했습니다.');
+function sum(rows,n='합계'){let o={n};for(const k in rows[0])if(k!=='n')o[k]=rows.reduce((s,x)=>s+x[k],0);return o}
+function groups(raw){return [...new Set(raw.map(x=>x.i))].map(i=>sum(raw.filter(x=>x.i===i),places[i]))}
+let seq=0;
+function grid(title,heads,data,fn,bands=[],total=true,first='지점'){
+ const row=x=>'<tr><td>'+x.n+'</td>'+fn(x).map(v=>'<td>'+v+'</td>').join('')+'</tr>',id='t'+seq++;
+ return '<section><div class="row"><h2>'+title+'</h2><button class="primary" title="'+title+' 캡처" aria-label="'+title+' 캡처" onclick="snap(\''+id+'\')">'+svg('M3 7h5l2-3h4l2 3h5v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0')+'</button></div><div class="scroll"><table id="'+id+'"><thead><tr><th rowspan="'+(bands.length?2:1)+'">'+first+'</th>'+bands.map(([v,l],i)=>'<th class="'+(i?'alt':'')+'" colspan="'+l+'">'+v+'</th>').join('')+(bands.length?'</tr><tr>':'')+heads.map((v,i)=>'<th class="'+(bands.length&&i>=bands[0][1]?'alt':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+data.map(row).join('')+'</tbody>'+(total?'<tfoot>'+row(sum(data))+'</tfoot>':'')+'</table></div></section>'
 }
-document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{current=i;render()});
-byId('mode').onchange=render;render();
+function snap(id,save=true){
+ const table=$(id),title=table.closest('section').querySelector('h2').textContent,c=document.createElement('canvas'),w=table.offsetWidth;c.width=w*2;c.height=(table.offsetHeight+70)*2;
+ const ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,c.height);ctx.fillStyle='#452b60';ctx.font='bold 17px P,sans-serif';ctx.fillText(title+'  ·  '+$('time').value+'  ·  가상 데이터 (만원)',14,36);
+ let y=60;for(const tr of table.rows){let x=tr.rowIndex===1&&table.rows[0].cells[0].rowSpan===2?table.rows[0].cells[0].offsetWidth:0;
+ for(const cell of tr.cells){const style=getComputedStyle(cell),cw=cell.offsetWidth,h=cell.offsetHeight;ctx.fillStyle=style.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(tr).backgroundColor:style.backgroundColor;ctx.fillRect(x,y,cw,h);ctx.fillStyle=getComputedStyle(cell.firstElementChild||cell).color;ctx.font='600 14px P,sans-serif';ctx.textAlign='center';ctx.fillText(cell.innerText,x+cw/2,y+h/2+5,cw-6);x+=cw}y+=tr.offsetHeight}
+ if(save){let link=document.createElement('a');link.download=title+'.png';link.href=c.toDataURL();link.click()}return c
+}
+const notices=['마감 전 당일 실적과 시점 목표를 구분해 확인해 주세요.','월말 예상 매출은 현재까지의 일평균을 기준으로 산출합니다.'];
+let unread=2;
+function addNotice(){const v=$('note').value.trim();if(v){notices.unshift(v);unread++;draw()}}
+function go(i){page=i;draw();window.scrollTo(0,0)}
+function draw(){
+ seq=0;$('heading').textContent=names[page];$('bell').textContent='알림 '+unread;
+ document.querySelectorAll('aside button').forEach((b,i)=>b.classList.toggle('active',page===i));
+ $('seg').style.display=page===0?'flex':'none';$('branch').hidden=$('time').hidden=[2,5].includes(page);
+ [...$('seg').children].forEach((b,i)=>b.classList.toggle('active',i===+staff));
+ const raw=records(),b=groups(raw),d=staff&&page===0?raw:b,z=sum(b),label=staff?'실장':'지점',bands=[['당일 (18일)',4],['누적 (~18일)',4]],month=x=>[money(x.m),money(x.c),money(x.f),rate(x.f,x.m)];
+ let h='';
+ if(page===0){
+ h=grid(($('branch').value==-1?'전지점':b[0].n+'점')+(staff?' 실장별':'')+' 매출',['일목표','실시간 매출','진척률','부족 매출','월목표','누적 매출','예상 매출','예상 달성률'],d,x=>[money(x.g),money(x.a),rate(x.a,x.g),gap(x.a,x.g),...month(x)],bands,true,label);
+ h+=grid('시간대별 목표 대비',['일목표','실시간 목표','실시간 매출','달성률','부족 매출','09~12시','12~15시','15~18시','18시~마감'],d,x=>[money(x.g),money(x.due),money(x.a),rate(x.a,x.due),gap(x.a,x.due),...[x.h1,x.h2,x.h3,x.h4].map(money)],[['실시간',5],['시간대별 목표',4]],true,label);
+ for(const [name,k] of [['수시술','s'],['처방','p']])h+=grid(name+' / '+name+' 외 매출 현황',Array(2).fill([name+' 매출','비율',name+' 외 매출','비율']).flat(),d,x=>[[x[k],x.a],[x[k+'c'],x.c]].flatMap(([v,w])=>[money(v),pct(v,w),money(w-v),pct(w-v,w)]),bands,true,label);
+ h+=grid('AI앱 판매현황',['전일 판매','당일 판매','누적 판매','목표','진척률'],d,x=>[x.y,x.sales,x.total,x.target,rate(x.total,x.target)],[],true,label);
+ h+=grid('월마감 전망',['월목표','누적 매출','마감 예상','예상 달성률','목표 부족액','전월 실적'],d,x=>[...month(x),gap(x.f,x.m),money(x.last)],[],true,label);
+ h+='<small>월말 예상은 누적 매출 ÷ 15영업일 × 25영업일로 계산한 예시입니다. 마감 전에는 당일 집계분까지만 반영합니다. 합계의 부족액은 전체 목표에서 전체 실적을 뺀 금액입니다.</small>'
+ }
+ if(page===1){
+ const metrics=[['총매출',x=>x.g,x=>x.a],['전체 상담단가',()=>40,x=>round(x.a/x.consult)],['초진상담단가 (소개 제외)',()=>38,x=>round(x.a*.54/(x.first-x.ref))],['총 내원수',x=>round(x.g/29),x=>x.vis],['콜 내원수',()=>24,x=>x.vis-x.out],['인 내원수',()=>19,x=>x.vis-x.out-x.add],['아웃 내원수',()=>12,x=>x.out],['원내 추가 상담',()=>6,x=>x.add],['초진상담 건수',()=>23,x=>x.first],['이탈률',()=>12,x=>round(100*x.lost/x.consult)],['티켓팅률',()=>70,x=>round(100*x.ticket/x.consult)],['소개 건수',()=>5,x=>x.ref]];
+ h=grid('지점별 주요 지표',b.flatMap(()=>['일목표','당일 실적','달성률 / 비율']),metrics.map(([n,g,a])=>({n,g,a})),r=>b.flatMap(x=>[r.g(x),r.a(x),r.n.endsWith('률')?r.a(x)+'%':pct(r.a(x),r.g(x))]),b.map(x=>[x.n,3]),false,'지표');
+ h+='<small>단가는 만원, 내원과 상담은 건수입니다. 이탈률과 티켓팅률은 상담 건수 대비 비율이며 목표도 % 단위입니다.</small>'
+ }
+ if(page===2){
+ h='<section><div class="row"><h2>운영 공지</h2><button onclick="unread=0;draw()">모두 읽음</button></div><div id="list"></div></section><section><h2>공지 작성 연습</h2><textarea id="note" placeholder="가상의 공지를 입력하세요."></textarea><button class="primary" onclick="addNotice()">이 화면에 추가</button> <small>외부에 전송되지 않으며 새로고침하면 초기화됩니다.</small></section>'
+ }
+ if(page===3){
+ const lag=b.filter(x=>x.a<x.due).sort((a,b)=>b.due-b.a-(a.due-a.a)),def=lag.reduce((v,x)=>v+x.due-x.a,0);
+ const cash=x=>num(x)+'만';const report=['[6월 18일 '+$('time').value+' · '+$('branch').selectedOptions[0].text+' · 가상 데이터 / 만원]','당일 매출 '+cash(z.a)+'원, 일목표 대비 '+pct(z.a,z.g)+', 시점 목표 대비 '+pct(z.a,z.due)+'.','전체 시점 부족액 '+cash(Math.max(0,z.due-z.a))+'원. 미달 지점 '+lag.length+'곳의 부족액 합계 '+cash(def)+'원.',lag.length?'우선 확인 순서  '+lag.map(x=>x.n+' '+cash(x.due-x.a)).join(' → '):'모든 지점이 시점 목표를 달성했습니다.','월 누적 '+cash(z.c)+'원, 월말 예상 '+cash(z.f)+'원 ('+pct(z.f,z.m)+').','AI앱 당일 '+z.sales+'건, 누적 '+z.total+'건 / 목표 '+z.target+'건.'].join('\n');
+ h='<section><h2>일일 운영 요약</h2><p>선택된 지점과 집계 시점으로 작성한 규칙 기반 초안입니다. 수정한 내용은 화면 전환 시 초기화됩니다.</p><textarea aria-label="보고 초안" style="height:260px" id="draft">'+report+'</textarea><button class="primary" onclick="copyReport(this)">보고 복사</button></section>'
+ }
+ if(page===4){
+ const ranked=b.slice().sort((x,y)=>y.c/y.m-x.c/x.m);
+ h=grid('누적 매출 및 달성률 순위',['목표 매출','총 매출','달성률','마감 예상','전월 실적','순위'],ranked,x=>[money(x.m),money(x.c),rate(x.c,x.m),money(x.f),money(x.last),ranked.indexOf(x)+1],[],false);
+ h+=grid('당일 상담단가',['총 상담단가','단가 목표','달성률','초진 (소개 포함)','초진 (소개 제외)'],b,x=>[money(round(x.a/x.consult)),40,pct(x.a/x.consult,40),money(round(x.a*.66/x.first)),money(round(x.a*.54/(x.first-x.ref)))],[],false);
+ h+=grid('당일 진료 구분',['총매출','초진 (소개 포함)','재진','소개 매출'],b,x=>[money(x.a),money(round(x.a*.66)),money(x.a-round(x.a*.66)),money(round(x.a*.66)-round(x.a*.54))]);
+ h+=grid('누적 처방 및 기타 매출',['처방','처방 외','제품','약침','기기','기타'],b,x=>{let v=x.c-x.pc,q=[.35,.28,.21].map(f=>round(v*f));return [x.pc,v,...q,v-q.reduce((s,a)=>s+a,0)].map(money)});
+ h+=grid('누적 환불',['환불 금액','환불 건수','매출 대비'],b,x=>[money(x.r),x.rc,pct(x.r,x.c)]);
+ h+=grid('당일 내원 및 상담',['인 내원','아웃 내원','원내 추가 상담','상담','이탈','이탈률','티켓팅률'],b,x=>[x.vis-x.out-x.add,x.out,x.add,x.consult,x.lost,pct(x.lost,x.consult),pct(x.ticket,x.consult)])
+ }
+ if(page===5)h='<section><h2>금액 표시</h2><p>표의 단위는 만원입니다.</p><button onclick="unit=!unit;draw()">'+(unit?'단위 생략하기':'단위 표시하기')+'</button></section><section><h2>데모 안내</h2><p>가상 지점과 담당자별 실적을 시간대별로 비교해 보세요. 판매 건수는 앱 사용률과 별개입니다. 로그인, 서버 연동, 알림 발송 기능은 연결하지 않았습니다.</p></section>';
+ $('view').innerHTML=h;
+ if(page===2)for(const v of notices){const p=document.createElement('p');p.textContent=v;$('list').append(p)}
+}
+async function copyReport(btn){try{await navigator.clipboard.writeText($('draft').value);btn.textContent='복사 완료'}catch{$('draft').select();btn.textContent='선택됨 · 직접 복사'}}
+$('branch').onchange=$('time').onchange=draw;draw()
 </script></html>
