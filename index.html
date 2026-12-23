@@ -9,9 +9,12 @@ main{max-width:1390px;margin:auto;padding:20px 34px 60px 120px}header,.row,nav,.
 section{margin:18px 0;padding:20px;background:#ffffffed;border-radius:21px;box-shadow:0 8px 25px #5027690a;break-inside:avoid}.row{margin-bottom:14px}.row button{font-size:14px;padding:8px 11px}.scroll{overflow:auto}table{border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid #e4dfea}th,td:first-child{text-align:center;font-weight:700}th{background:#6a498d;color:white;font-size:15px}th.alt{background:#4e326c}tbody tr:nth-child(odd){background:#f0eaf6}tbody tr:nth-child(even){background:white}tbody tr:hover{background:#e6d8f2}td:first-child,th:first-child{position:sticky;left:0;border-right:1px solid #d9cee4}td:first-child{background:#f9f7fc}thead tr+tr th:first-child{position:static}tfoot td,tfoot td:first-child{background:#fff1dd;font-weight:800}td:nth-child(3){font-weight:750}.hit{color:#bb2339;font-weight:800}.low{color:#396492;font-weight:750}p{padding:8px 0}footer{padding:10px}textarea,input{display:block;width:100%;border:1px solid #d7cbe4;margin:10px 0;cursor:text}textarea{min-height:145px;line-height:1.7}details{padding:12px;border-bottom:1px solid #eee}summary{cursor:pointer;font-weight:700}.tag{background:#efe5fa;color:#69478c;padding:6px 10px;border-radius:12px;font-weight:700;font-size:13px}
 @media(max-width:850px){aside{position:sticky;top:0;left:0;width:100%;height:62px;display:flex;align-items:center;background:#f5effb;border-radius:0;padding:5px}aside b,aside button:hover:after{display:none}aside>svg{flex:none}aside button{margin:0}main{padding:14px}nav{gap:8px;margin:14px 0}nav select,.seg{min-width:42%;font-size:14px}section{padding:12px;margin:12px 0}h1{font-size:25px}h2{font-size:18px}th,td{font-size:14px;padding:9px}header{gap:6px}small{font-size:12px}}
 @media print{aside,nav,button,footer{display:none}main,section{padding:0}table{font-size:11px}td,th{padding:4px;font-size:11px}*{print-color-adjust:exact}.scroll{overflow:visible}textarea{height:280px} @page{size:landscape}}
+.tabs,.tools,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.tabs button,.tools button,.tabs a{padding:9px 13px;font-size:15px}.tabs a{background:white;color:#584173;text-decoration:none;border-radius:9px}.tools input,.tools select{width:auto;margin:0;max-width:100%}.entry,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}.stats{grid-template-columns:repeat(5,1fr)}.entry>div,.stats div{background:#f4eff9;padding:15px;border-radius:15px}.stats b{display:block;color:#543368;font-size:22px}.entry label,select{font-weight:600}.entry input,.entry textarea{font-weight:450;padding:8px;cursor:text}.entry textarea{min-height:90px}input[type=checkbox]{display:inline;width:auto}.map{background:#ffffffaa;border-radius:14px}.map a:hover{background:#e4d7f1}.legend{font-size:14px;margin:14px 0}.hero{background:linear-gradient(120deg,#5d3c7e,#8863a6);color:white}.hero small{color:#faf3ff}section section{padding:0;box-shadow:none}section[id^=report] tbody tr:last-child td{background:#fff1dd;font-weight:750}summary{color:#634680}text{fill:#574c60;font:12px P,sans-serif}header small{margin-right:auto}nav{margin:12px 0}table{font-size:15px}section[id^=report]{scroll-margin-top:76px}section>details{margin-top:12px}#list{overflow-wrap:anywhere}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.entry{grid-template-columns:1fr}.stats b{font-size:18px}.tabs button{font-size:14px}.entry>div{min-width:0}select{max-width:100%}}
+@media print{.tabs,.map,.tools,#manual{display:none}.scroll{overflow:hidden}.scroll svg{min-width:0!important}section{break-inside:avoid}table{font-size:10px}th,td{font-size:10px;padding:3px}}
 </style>
 <aside id="rail"><svg width="45" height="45" viewBox="0 0 48 48" aria-label="루미엘"><path fill="#68438a" d="M5 5h10v20Q15 34 24 34H43V44H23Q5 44 5 26Z"/><path fill="#ab81c8" d="M31 1Q31 16 46 16Q31 16 31 31Q31 16 16 16Q31 16 31 1"/></svg><b>루미엘병원</b></aside>
-<main><header><h1 id="heading"></h1><div class="row" style="margin:0"><small>루미엘병원　·　6월 18일　·　가상 데이터</small><button onclick="go(2)" id="bell">알림 2</button></div></header>
+<main><header><h1 id="heading"></h1><div class="row" style="margin:0"><small id="stamp">루미엘병원　·　6월 18일　·　가상 데이터</small><button onclick="category=notices.find(x=>!x.read)?.category??category;statusFilter=2;go(2)" id="bell">알림 2</button></div></header>
 <nav><select id="branch" aria-label="지점"><option value="-1">전지점</option></select><div id="seg" class="seg"><button onclick="staff=false;draw()">지점</button><button onclick="staff=true;draw()">실장</button></div><select id="time" aria-label="집계 시점"><option>12시 기준</option><option>15시 기준</option><option>18시 기준</option><option selected>마감 기준</option></select><button onclick="window.print()">인쇄 · PDF</button></nav>
 <div id="view"></div><footer>루미엘병원은 포트폴리오용 가상 브랜드입니다. 모든 수치는 시뮬레이션이며 실제 병원과 연결되지 않습니다. 금액 단위는 만원입니다. 표는 좌우로 스크롤할 수 있습니다.</footer></main>
 <script>
@@ -23,12 +26,11 @@ let page=0,staff=false,unit=true;
 const places=['별빛','솔숲','물결','해온','새봄','달빛','여울','노을','하늘'];
 places.forEach((n,i)=>$('branch').add(new Option(n+'점',i)));
 const num=x=>x.toLocaleString('ko-KR'),money=x=>num(x)+(unit?'만':''),pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'—',rate=(x,y)=>'<span class="'+(x>=y?'hit':'low')+'">'+pct(x,y)+'</span>',gap=(x,y)=>x>=y?'—':'−'+money(y-x),round=Math.round;
-function records(){
- const t=$('time').selectedIndex;
+function records(t=$('time').selectedIndex,filter=+$('branch').value){
  return places.flatMap((n,i)=>[0,1].map(j=>{
  const k=2*i+j,goal=[1650,1800,1350,1950,1250,1600,1450,1100,1550][i],g=j?goal-round(goal*.57):round(goal*.57),h1=round(g*.22),h2=round(g*.49)-h1,h3=round(g*.78)-h1-h2,h4=g-h1-h2-h3,due=[h1,h1+h2,h1+h2+h3,g][t],a=round(g*[1.08,.82,1.16,.64,.92,.87,1.03,.74,1.21][i]*([.20,.44,.76,1][t]+(k%5-2)*.025)),m=g*25,prev=round(m*[.72,.55,.67,.59,.62,.71,.58,.56,.66][i]),c=prev+a,f=round(c*25/15),sales=Math.floor(a/175),vis=round(a/(24+k%9)),consult=round(vis*.82);
  return {i,h1,h2,h3,h4,n:n+' '+(j?'B':'A'),g,due,a,m,c,f,last:round(m*(.85+k%6*.05)),s:round(a*(.22+k%4*.08)),sc:round(prev*(.29+k%3*.05))+round(a*(.22+k%4*.08)),p:round(a*(.32+k%3*.07)),pc:round(prev*.4)+round(a*(.32+k%3*.07)),sales,y:3+k%5,total:45+2*k+sales,target:110+k,vis,consult,first:round(consult*.65),ref:round(consult*.13),out:round(vis*.24),add:round(vis*.12),lost:round(consult*(.08+.04*(k%4))),ticket:round(consult*(.58+.06*(k%5))),r:round(c*.012),rc:3+k%6};
- })).filter(x=>$('branch').value==-1||x.i==$('branch').value)
+ })).filter(x=>filter===-1||x.i===filter)
 }
 function sum(rows,n='합계'){let o={n};for(const k in rows[0])if(k!=='n')o[k]=rows.reduce((s,x)=>s+x[k],0);return o}
 function groups(raw){return [...new Set(raw.map(x=>x.i))].map(i=>sum(raw.filter(x=>x.i===i),places[i]))}
@@ -38,20 +40,253 @@ function grid(title,heads,data,fn,bands=[],total=true,first='지점'){
  return '<section><div class="row"><h2>'+title+'</h2><button class="primary" title="'+title+' 캡처" aria-label="'+title+' 캡처" onclick="snap(\''+id+'\')">'+svg('M3 7h5l2-3h4l2 3h5v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0')+'</button></div><div class="scroll"><table id="'+id+'"><thead><tr><th rowspan="'+(bands.length?2:1)+'">'+first+'</th>'+bands.map(([v,l],i)=>'<th class="'+(i?'alt':'')+'" colspan="'+l+'">'+v+'</th>').join('')+(bands.length?'</tr><tr>':'')+heads.map((v,i)=>'<th class="'+(bands.length&&i>=bands[0][1]?'alt':'')+'">'+v+'</th>').join('')+'</tr></thead><tbody>'+data.map(row).join('')+'</tbody>'+(total?'<tfoot>'+row(sum(data))+'</tfoot>':'')+'</table></div></section>'
 }
 function snap(id,save=true){
- const table=$(id),title=table.closest('section').querySelector('h2').textContent,c=document.createElement('canvas'),w=table.offsetWidth;c.width=w*2;c.height=(table.offsetHeight+70)*2;
- const ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,c.height);ctx.fillStyle='#452b60';ctx.font='bold 17px P,sans-serif';ctx.fillText(title+'  ·  '+$('time').value+'  ·  가상 데이터 (만원)',14,36);
+ const table=$(id),title=id==='today'?'당일 매출':table.closest('section').querySelector('h2').textContent,c=document.createElement('canvas'),w=table.offsetWidth;c.width=w*2;c.height=(table.offsetHeight+70)*2;
+ const ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,c.height);ctx.fillStyle='#452b60';ctx.font='bold 17px P,sans-serif';ctx.fillText(title+'  ·  '+(page===0?$('time').value:page===4?month:page===1&&sub>0&&sub<5?month:date)+'  ·  가상 데이터 (금액 만원)',14,36,w-30);
  let y=60;for(const tr of table.rows){let x=tr.rowIndex===1&&table.rows[0].cells[0].rowSpan===2?table.rows[0].cells[0].offsetWidth:0;
  for(const cell of tr.cells){const style=getComputedStyle(cell),cw=cell.offsetWidth,h=cell.offsetHeight;ctx.fillStyle=style.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(tr).backgroundColor:style.backgroundColor;ctx.fillRect(x,y,cw,h);ctx.fillStyle=getComputedStyle(cell.firstElementChild||cell).color;ctx.font='600 14px P,sans-serif';ctx.textAlign='center';ctx.fillText(cell.innerText,x+cw/2,y+h/2+5,cw-6);x+=cw}y+=tr.offsetHeight}
  if(save){let link=document.createElement('a');link.download=title+'.png';link.href=c.toDataURL();link.click()}return c
 }
-const notices=['마감 전 당일 실적과 시점 목표를 구분해 확인해 주세요.','월말 예상 매출은 현재까지의 일평균을 기준으로 산출합니다.'];
-let unread=2;
-function addNotice(){const v=$('note').value.trim();if(v){notices.unshift(v);unread++;draw()}}
+
+const range=n=>Array.from({length:n},(_,i)=>i), pad=n=>String(n).padStart(2,'0'), end='2026-06-18', ym=end.slice(0,7)
+let date=end,month=ym,sub=0,period=0,trendMode=0,metric=1,dayMetric=0,form=0,scope=1,category=0,statusFilter=0
+const cache=new Map(), overrides={},notes={},index=()=>Math.max(0,+$('branch').value),selected=()=>+$('branch').value
+const shift=(m,n)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1)).toISOString().slice(0,7)
+const days=m=>range(new Date(+m.slice(0,4),+m.slice(5),0).getDate()).map(i=>m+'-'+pad(i+1)).filter(d=>new Date(d).getUTCDay()!==0&&d!=='2026-06-06')
+const all=records(3,-1),base=groups(all)
+const share=(v,n,k)=>round(v*k/n)-round(v*(k-1)/n)
+function ledger(m,i){
+ const key=m+'/'+i
+ if(cache.has(key))return cache.get(key)
+ const dates=days(m),b=base[i],last=dates.filter(x=>x<=end),N=dates.length
+ const data=last.map((dt,j)=>{
+ const k=j+1,q=(i*43+k*19+(+m.slice(5))*7+Number(m.slice(0,4))*11)%37
+ let g=b.g,a=round(g*(.65+q/56)),p=round(a*(.28+q/140))
+ if(m===ym){
+ const weight=t=>t/14+(Math.sin((t+i)*Math.PI/3.5)-Math.sin(i*Math.PI/3.5))*.021
+ const split=v=>round(v*weight(k))-round(v*weight(k-1))
+ a=dt===end?b.a:split(b.c-b.a);p=dt===end?b.p:split(b.pc-b.p)
+ }
+ if(m==='2026-05'){a=share(b.last,N,k);p=round(a*(.3+q/170))}
+ const vis=round(a/(23+q%12)),add=round(vis*.13),out=round(vis*.26),inn=vis-out-add,consult=round(vis*.83),first=round(consult*.62),ref=round(first*.15),fc=first-ref,
+ lost=round(consult*(.07+q%9*.012)),li=round(lost*.66),ticket=round(consult*(.57+q%11*.025)),ti=round(ticket*.62),to=round(ticket*.26),newSales=round(a*.65),rs=round(a*.1),v=a-p,
+ product=round(v*.34),needle=round(v*.27),device=round(v*.22),wait=Math.floor(lost*.3),comp=Math.floor(lost*.2),move=Math.floor(lost*.22),noRx=Math.floor(lost*.15),ft=round(ticket*.6),bins=[.03,.09,.21,.4,.71,1].map(x=>round(x*ft))
+ return {n:dt,g,a,p,other:v,inn,out,add,consult,first,fc,ref,lost,li,lo:lost-li,ticket,ti,to,inside:ticket-ti-to,newSales,repeat:a-newSales,rs,ex:newSales-rs,product,needle,device,misc:v-product-needle-device,wait,comp,move,noRx,rest:lost-wait-comp-move-noRx,ft,...Object.fromEntries(bins.map((x,l)=>['b'+l,x-(bins[l-1]||0)])),refund:round(a*(q%5)/165),rc:q%3,vis,met:+(a>=g),ig:round(g/50),og:round(g/105),ag:round(g/245),ug:40,fg:38,dt:1}
+ })
+ cache.set(key,data);return data
+}
+const ratio=(a,b)=>b?a/b:0, per=(a,b)=>100*ratio(a,b), delta=(a,b,s='%p')=>`${a>b?'▲ ':a<b?'▼ ':''}${Math.abs(a-b).toFixed(1)}${s}`,unitPrice=x=>ratio(x.a,x.consult),initial=x=>ratio(x.ex,x.fc)
+const opts=(list,val)=>list.map((x,i)=>`<option value="${i}" ${i===val?'selected':''}>${x}</option>`).join('')
+const tabs=(items,v,handler)=>`<div class="tabs">${items.map((s,i)=>`<button class="${i===v?'active':''}" onclick="${handler}=${i};draw()">${s}</button>`).join('')}</div>`
+const dateBox=()=>`<input aria-label="기준일" type="date" min="2024-04-01" max="${end}" value="${date}" onchange="if(this.value&&this.validity.valid){date=this.value;draw()}else this.value=date">`
+const months=range(27).map(i=>shift(ym,-i))
+const monthBox=()=>`<select aria-label="조회월" onchange="month=this.value;draw()">${months.map(m=>`<option ${m===month?'selected':''}>${m}</option>`).join('')}</select>`
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function chart(labels,series,grouped=false){
+ const colors=['#785096','#de8d37','#31867e','#ad4673','#4079bd','#69738d'],w=Math.max(580,labels.length*(grouped?62:28)),max=Math.max(1,...series.flatMap(x=>x[1])),X=i=>50+(w-70)*(i+.5)/labels.length,Y=v=>168-145*v/max
+ return `<div class="legend">${series.map(([s],j)=>`<b style="color:${colors[j]}">● ${s}</b>`).join('')}</div><div class="scroll"><svg role="img" aria-label="${series.map(x=>x[0]).join(' / ')}" style="width:100%;min-width:${w}px;max-height:285px" viewBox="0 0 ${w} 198">${[0,.5,1].map(f=>`<path d="M48 ${Y(max*f)}H${w}" stroke="#e9e3f0"/><text x="44" y="${Y(max*f)+4}" text-anchor="end">${num(round(max*f))}</text>`).join('')}${labels.map((x,i)=>`<text x="${X(i)}" y="190" text-anchor="middle">${x}</text>`).join('')}${series.map(([s,vs],j)=>`<g fill="${colors[j]}">${grouped?'':`<polyline fill="none" stroke="${colors[j]}" stroke-width="2.5" points="${vs.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`}${vs.map((v,i)=>{let tag=grouped?'rect':'circle',bw=Math.min(20,(w-80)/labels.length/(series.length+1));return `<${tag} ${grouped?`x="${X(i)+(j-series.length/2)*bw}" y="${Y(v)}" width="${bw-1}" height="${168-Y(v)}" rx="2"`:`cx="${X(i)}" cy="${Y(v)}" r="4"`}><title>${labels[i]} · ${s} ${num(+v.toFixed(2))}</title></${tag}>`}).join('')}</g>`).join('')}</svg></div>`
+}
+const fields=['총매출','처방 매출','처방 외 매출','인내원','아웃내원','원내추가상담','총상담단가','초진 상담단가']
+const values=x=>[x.a,x.p,x.other,x.inn,x.out,x.add,unitPrice(x),initial(x)]
+const goals=x=>[x.g,null,null,x.ig,x.og,x.ag,40,38]
+const price=j=>j<3||j>=6
+const display=(v,j)=>v==null?'—':num(+v.toFixed(4))+(price(j)?'만':'')
+const getVals=(i,x)=>overrides[i+x.n]||values(x).map(v=>round(v*10000)/10000)
+const cumulative=(xs,i)=>fields.map((_,j)=>{let w=0,n=0;for(const x of xs){const k=j===6?x.consult:j===7?x.fc:1;n+=getVals(i,x)[j]*k;w+=k}return round((j<6?n:ratio(n,w))*10000)/10000})
+function dailyReport(){
+ const m=date.slice(0,7),i=index(),xs=ledger(m,i).filter(x=>x.n<=date),x=xs.at(-1),n=days(m).length
+ let out=`<div class="tools">${dateBox()}${tabs(['보고 화면','추이 그래프'],trendMode,'trendMode')}</div>`
+ if(!x)return out+'<section>선택일 이전에 영업일이 없습니다.</section>'
+ const target=goals(x),v=getVals(i,x),agg=cumulative(xs,i),valid=x.n===date,caption=`${places[i]}점 임원 보고 · ${date}`
+ out+=`<section class="hero"><h2>${caption}</h2>영업일 ${n}일 · 진행 영업일 ${xs.length}일 ${valid?'':' · 휴무일로 직전 영업일까지 집계'}<br><small>가상 자료 · 수기 수정은 현재 탭의 임원 보고와 추이에만 적용됩니다. 새로고침하면 초기화됩니다.</small></section>`
+ if(trendMode)return out+`<h2>${m} 일별 추이</h2>`+trends(xs,i)
+ const input=j=>`<label>${fields[j]} (${price(j)?'원':j===5?'건':'명'})<input type="number" required min="0" step="1" value="${round(v[j]*(price(j)?10000:1))}" id="e${j}"></label>`
+ if(valid)out+=`<section><form id="manual" onsubmit="saveExec(event)"><div class="row"><h2>수기 입력</h2><button type="button" onclick="delete overrides[index()+date];draw()">원래 값 복원</button></div><div class="entry">${[['매출',0,1,2],['내원·추가상담',3,4,5],['상담단가',6,7]].map(([s,...ids])=>`<div><b>${s}</b>${ids.map(input).join('')}</div>`).join('')}</div><button class="primary">저장</button> <small id="saved">${overrides[i+date]?'이 탭에 저장됨':''}</small></form></section>`
+ return out+`<div class="row"><h2>${places[i]}점 임원 보고</h2><button class="primary" onclick="bundle('exec','${caption}')">보고 전체 캡처</button></div><div id="exec">`+['당일 실적','영업일 누적 (~'+x.n.slice(-2)+'일)','월목표 기준'].map((s,k)=>grid(s,[[ '일목표','누적목표','월목표'][k],k?'누적실적':'일 실적','달성률','부족'],fields.map((n,j)=>({n,j})),({j})=>{
+ const g=target[j]==null?null:target[j]*(j>=6?1:[1,xs.length,n][k]),a=k?agg[j]:valid?v[j]:null
+ return [display(g,j),display(a,j),g&&a!=null?rate(a,g):'—',g&&a!=null&&a<g?display(g-a,j):'—']
+ },[],false,'지표')).join('')+'</div>'+`<section><h2>보고 초안</h2><textarea id="draft">${caption} (가상)\n당일 매출 ${display(valid?v[0]:null,0)} · 누적 ${display(agg[0],0)} · 월목표 대비 ${pct(agg[0],n*x.g)}\n누적 인내원 ${agg[3]}명, 아웃내원 ${agg[4]}명, 원내추가상담 ${agg[5]}건</textarea><button onclick="copyReport(this)">보고 복사</button></section>`
+}
+function saveExec(e){
+ e.preventDefault();let a=range(8).map(j=>$('e'+j).valueAsNumber)
+ if(a.some(x=>!Number.isSafeInteger(x)||x<0)||a[0]!==a[1]+a[2]){$('saved').textContent='정수로 입력하고 총매출과 처방·처방 외 합계를 확인하세요.';return}
+ overrides[index()+date]=a.map((x,j)=>price(j)?x/10000:x);draw()
+}
+function trends(xs,i,ids=[[0],[1,2],[3,4,5],[6,7]],branch=false){
+ return ids.map(list=>{
+ const names=list.map(j=>fields[j]),title=({'1':'처방·처방 외 매출','3':'내원·원내추가상담','6':list.length===2?'상담단가':'총상담단가'})[list[0]]||names[0]
+ const series=list.map(j=>[fields[j],xs.map(x=>branch?values(x)[j]:getVals(i,x)[j])]),avg=series.map(([,vs])=>vs.reduce((a,b)=>a+b,0)/vs.length)
+ return grid(title,names,[{n:'일평균'},{n:'일목표 대비'}],r=>list.map((j,k)=>r.n==='일평균'?display(avg[k],j):pct(avg[k],goals(xs[0])[j])),[],false,'지표').replace('</section>',chart(xs.map(x=>x.n.slice(-2)+(branch&&scope===2?'월':'일')),series)+'</section>')
+ }).join('')
+}
+function bundle(id,title){
+ const cs=[...$(id).querySelectorAll('table')].map(t=>snap(t.id,false)),c=document.createElement('canvas');c.width=Math.max(...cs.map(x=>x.width));c.height=cs.reduce((s,x)=>s+x.height,90)
+ const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#573970';ctx.font='bold 31px P,sans-serif';ctx.fillText(title,25,55,c.width-50)
+ let y=90;for(const a of cs){ctx.drawImage(a,0,y);y+=a.height}
+ saveCanvas(c,title)
+}
+function saveCanvas(c,title){const link=document.createElement('a');link.download=title+'.png';link.href=c.toDataURL();link.click()}
+const titles=['총 매출 실적','총 상담단가 실적','초진·재진·소개 매출','처방·처방외 매출','환불','내원','상담제외','이탈 상세사유 분포','티켓팅','초진 티켓팅 금액 구간']
+const bins=['500만 이상','400만~500만','300만~400만','200만~300만','100만~200만','100만 미만']
+const heads=[
+ ['목표 매출','총 매출','달성률','전월 달성률 대비','일목표 달성 일수','달성률 순위'],
+ ['총 상담단가','총 상담단가 목표','달성률','전월 달성률 대비','초진 상담단가 (소개 포함)','초진 상담단가 (소개 제외)'],
+ ['총매출','총 초진 매출','총 재진매출','총 소개매출'],
+ ['처방 매출','처방 외 매출','제품','약침','기기','기타'],
+ ['총 환불 금액','전월 전체 환불 금액','전월 전체 대비','환불 건수','전월 전체 대비 건수'],
+ ['인내원','아웃내원','원내추가상담'].flatMap(s=>[s+' 목표',s,'달성률 (전월 대비)']),
+ ['총 상담제외','이탈률 (전월 대비)','인 제외율 목표','인 제외율 (건수)','전월 대비','아웃 제외율 목표','아웃 제외율 (건수)','전월 대비'],
+ ['총 제외 합계','대기이탈','동행이탈','날짜변경','처방불가','기타'],
+ ['총 성공수 (티켓팅률)','성공수 전월 동기간 대비','티켓팅률 증감','객단가 (전월 동기간 대비)','인 성공수','아웃 성공수','원내 성공수','총 상담수'],
+ ['초진 티켓팅 합계',...bins]]
+const monthlyCache=new Map()
+function monthly(m,i,count=99){
+ const key=[m,i,count].join('/')
+ if(monthlyCache.has(key))return monthlyCache.get(key)
+ const ids=i<0?range(9):[i],rows=ids.flatMap(j=>ledger(m,j).slice(0,count)),x=sum(rows,i<0?'합계':places[i])
+ x.goal=days(m).length*ids.reduce((v,j)=>v+base[j].g,0)
+ x.ig=days(m).length*ids.reduce((v,j)=>v+round(base[j].g/50),0)
+ x.og=days(m).length*ids.reduce((v,j)=>v+round(base[j].g/105),0)
+ x.ag=days(m).length*ids.reduce((v,j)=>v+round(base[j].g/245),0)
+ if(i<0)x.met=ledger(m,0).slice(0,count).filter((d,t)=>ids.reduce((v,j)=>v+ledger(m,j)[t].a,0)>=sum(base).g).length
+ monthlyCache.set(key,x);return x
+}
+const pp=(x,y,k,g)=>delta(per(x[k],x[g]),per(y[k],y[g]))
+const amount=v=>money(+v.toFixed(2))
+function columns(z,m,i){
+ const x=monthly(m,i),prev=shift(m,-1),y=monthly(prev,i),p=monthly(prev,i,ledger(m,0).length)
+ const rank=1+range(9).filter(j=>{const a=monthly(m,j);return a.a/a.goal>x.a/x.goal}).length
+ switch(z){
+ case 0:return [money(x.goal),money(x.a),rate(x.a,x.goal),pp(x,y,'a','goal'),x.met+'일',i<0?'—':rank+'위']
+ case 1:return [amount(unitPrice(x)),money(40),rate(unitPrice(x),40),delta(per(unitPrice(x),40),per(unitPrice(y),40)),amount(x.newSales/x.first),amount(initial(x))]
+ case 2:return [x.a,x.newSales,x.repeat,x.rs].map(money)
+ case 3:return [x.p,x.other,x.product,x.needle,x.device,x.misc].map(money)
+ case 4:return [money(x.refund),money(y.refund),delta(x.refund,y.refund,'만'),x.rc,delta(x.rc,y.rc,'건')]
+ case 5:return [['inn','ig'],['out','og'],['add','ag']].flatMap(([k,g])=>[x[g],x[k],pct(x[k],x[g])+' ('+pp(x,y,k,g)+')'])
+ case 6:return [x.lost,pct(x.lost,x.consult)+' ('+pp(x,y,'lost','consult')+')',...['li','lo'].flatMap((k,j)=>{const g=j?'out':'inn';return [j?'15%':'10%',pct(x[k],x[g])+' ('+x[k]+')',pp(x,y,k,g)]})]
+ case 7:return [x.lost,...['wait','comp','move','noRx','rest'].map(k=>x[k]+' ('+pct(x[k],x.lost)+')')]
+ case 8:return [x.ticket+' ('+pct(x.ticket,x.consult)+')',delta(x.ticket,p.ticket,'건'),pp(x,p,'ticket','consult'),amount(x.a/x.ticket)+' ('+delta(x.a/x.ticket,p.a/p.ticket,'만')+')',x.ti,x.to,x.inside,x.consult]
+ case 9:return [x.ft,...range(6).map(j=>x['b'+j]+' ('+pct(x['b'+j],x.ft)+')')]
+ }
+}
+const seriesNames=['총 매출 달성률 (%)','총 상담단가 (만원)','초진 매출 비중 (%)','처방 매출 (만원)','환불 금액 (만원)','인내원','이탈률 (%)','대기이탈','티켓팅률 (%)','500만 이상']
+const measure=(x,z)=>[per(x.a,x.goal),unitPrice(x),per(x.newSales,x.a),x.p,x.refund,x.inn,per(x.lost,x.consult),x.wait,per(x.ticket,x.consult),x.b0][z]
+function annual(z,yr){
+ const id='a'+z+'x'+yr
+ return `<div class="tools"><b>${yr}년</b><select aria-label="${yr}년 ${titles[z]} 지점 선택" onchange="yearTable(${z},${yr},this.selectedIndex-1)">${opts(['전지점',...places],0)}</select></div><div id="${id}"></div>`
+}
+function yearTable(z,yr,i){
+ const data=range(12).map(t=>yr+'-'+pad(t+1)).map(m=>m>ym?null:columns(z,m,i))
+ $('a'+z+'x'+yr).innerHTML=grid(titles[z]+' · '+yr+'년 '+(places[i]||'전지점'),range(12).map(k=>k+1+'월'),heads[z].map((n,j)=>({n,j})).filter(r=>!(z===0&&i<0&&r.j===5)),r=>data.map(c=>c?.[r.j]??'—'),[],false,'지표')
+}
+function reports(){
+ const t=monthly(month,-1),prev=shift(month,-1)
+ let h=`<div class="tools">${monthBox()}<b>월간</b><small>금액 단위 만원 · 비율 차이 %p · ${month===ym?'18일까지 집계':'월 마감'}</small></div><details class="map" open><summary>보고서 사이트맵</summary><div class="tabs">${['월간 실적',...titles].map((n,i)=>`<a href="#report${i}">${n}</a>`).join('')}</div></details>
+ <section id="report0"><h2>전지점 월간 실적</h2><div class="stats">${['목표 매출','총 매출','달성률','총 상담단가','초진상담단가(소개 제외)'].map((n,i)=>`<div>${n}<b>${[money(t.goal),money(t.a),pct(t.a,t.goal),amount(unitPrice(t)),amount(initial(t))][i]}</b></div>`).join('')}</div><small>전월 대비는 전월 전체, 동기간 비교는 같은 수의 영업일을 기준으로 합니다. 소개 매출은 초진에 포함하며 평균 단가는 합산 매출을 합산 건수로 나눕니다.</small></section>`
+ titles.forEach((title,z)=>{
+ const rows=[...places,z===1?'평균':z>=7?'합계 / 평균':'합계'].map((n,i)=>({n,k:i===9?-1:i}))
+ const compare=z===9?bins.map((n,j)=>[n,range(9).map(i=>monthly(month,i)['b'+j])]):[prev,month].map(m=>[m,range(9).map(i=>measure(monthly(m,i),z))])
+ const yr=+month.slice(0,4)
+ h+=grid((z<8?'지점별 ':'전지점 ')+title,heads[z],rows,r=>columns(z,month,r.k),[],false).replace('<section>',`<section id="report${z+1}">`).replace('<div class="scroll">',`<b>${z===9?'금액 구간별 성공 건수':seriesNames[z]}</b>`+chart(places,compare,true)+'<div class="scroll">').replace('</section>',`<details ontoggle="if(this.open&&!$('a${z}x${yr}').children.length)yearTable(${z},${yr},-1)"><summary>연간 실적</summary>${annual(z,yr)}<details ontoggle="if(this.open&&!$('a${z}x${yr-1}').children.length)yearTable(${z},${yr-1},-1)"><summary>전년도 연간 실적</summary>${annual(z,yr-1)}</details></details></section>`)
+ })
+ return h
+}
+const metricNames=['목표매출','총매출','달성률','초진매출','재진매출','소개매출','총 상담단가','초진 상담단가 (소개 제외)','총 내원수','콜 내원수','인 내원수','인 내원전환율','내원제외율_인','아웃 내원수','아웃 내원전환율','내원제외율_아웃','원내 추가 상담','초진상담 건수','인','인 상담전환율','상담제외율_인','아웃','아웃 상담전환율','상담제외율_아웃','이탈률','대기이탈','동행이탈','티켓팅률','소개 건수','매출 부족분','부족분 제외 목표매출']
+const metrics=x=>{const g=x.goal??x.g;return [g,x.a,per(x.a,g),x.newSales,x.repeat,x.rs,unitPrice(x),initial(x),x.vis,x.vis-x.add,x.inn,per(x.inn,x.inn+x.li),per(x.li,x.inn+x.li),x.out,per(x.out,x.out+x.lo),per(x.lo,x.out+x.lo),x.add,x.first,x.inn-x.li,per(x.inn-x.li,x.inn),per(x.li,x.inn),x.out-x.lo,per(x.out-x.lo,x.out),per(x.lo,x.out),per(x.lost,x.consult),x.wait,x.comp,per(x.ticket,x.consult),x.ref,Math.max(0,g-x.a),Math.min(g,x.a)]}
+const val=(n,v)=>num(+v.toFixed(2))+(metricNames[n].includes('률')||metricNames[n].includes('율')?'%':'')
+const show=(x,j)=>x?val(j,metrics(x)[j]):'—'
+const ids=()=>selected()<0?range(9):[index()]
+const quick=[1,6,7,8,9,10,13,16,17,24,27,28]
+const targets=x=>[x.g,40,38,x.ig+x.og+x.ag,x.ig+x.og,x.ig,x.og,x.ag,round(x.g/65),12,70,5*x.dt]
+function branchView(){
+ const i=index(),m=date.slice(0,7),n=places[i],xs=ledger(month,i)
+ let h=tabs(['지점 현황','상담실장','일별 실적','월별 실적','목표','데일리 지점 보고'],sub,'sub')
+ if(sub===0){
+ const a=ids().map(j=>ledger(m,j).filter(x=>x.n<=date))
+ h+=`<div class="tools">${dateBox()}${tabs(['일','월 누적'],period,'period')}</div>`
+ if(!a[0].length||!period&&a[0].at(-1).n!==date)return h+'<section>휴무일입니다. 다른 날짜나 월 누적을 선택하세요.</section>'
+ const rs=a.map(v=>period?sum(v):v.at(-1))
+ h+=grid((places[selected()]||'전지점')+' 현황',rs.flatMap(()=>[period?'누적목표':'일목표',period?'누적 실적':'당일 실적','달성률 / 비율']),quick.map((j,k)=>({n:metricNames[j],j,k})),r=>rs.flatMap(x=>{const g=targets(x)[r.k],v=metrics(x)[r.j];return [val(r.j,g),val(r.j,v),[24,27].includes(r.j)?val(r.j,v):pct(v,g)]}),ids().map(j=>[places[j],3]),false,'지표')
+ h+=`<div class="tabs">${places.map((s,j)=>`<button onclick="$('branch').value=${j};draw()">${s}</button>`).join('')}</div>`
+ for(const [j,...ks] of [[1,3,4,5],[10,11,12],[13,14,15],[17,18,21],[24,25,26]])h+=grid(metricNames[j]+' 상세 지표',[j,...ks].map(t=>metricNames[t]),rs.map((x,l)=>({...x,n:places[ids()[l]]})),x=>[j,...ks].map(t=>show(x,t)),[],false)
+ return h
+ }
+ if(sub===5)return h+branchLog()
+ h+=`<div class="tools">${monthBox()}<small>${sub===1?'등급은 가상 기준입니다.':n+'점'}</small></div>`
+ if(sub===1){
+ const grade=v=>v>=38?'S':v>=35?'A':v>=32?'B':'C',gs=['S','A','B','C']
+ const list=ids().flatMap(j=>[0,1].map(k=>{const a=monthly(month,j),b=monthly(shift(month,-1),j),u=unitPrice(a)+(k?2:-2),prev=unitPrice(b)+(k?-1:1);return {n:places[j]+(k?' B':' A'),j,u,prev,g:grade(u),old:grade(prev),first:initial(a)+(k?2:-2),before:initial(b)+(k?-1:1)}})).sort((a,b)=>b.u-a.u)
+ const count=(ls,k)=>gs.map(g=>ls.filter(x=>x[k]===g).length)
+ const f=list.slice().sort((a,b)=>b.first-a.first)
+ return h+grid('등급별 인원 · 전월 대비',['인원',...gs],[{n:'현재',k:'g'},{n:'전월',k:'old'},{n:'증감'}],x=>x.k?[list.length,...count(list,x.k)]:[0,...count(list,'g').map((v,l)=>v-count(list,'old')[l])],[],false,'구분')+grid('지점별 목표 달성률',['달성률',...gs],ids().map(j=>({...monthly(month,j),j})),x=>[rate(x.a,x.goal),...count(list.filter(l=>l.j===x.j),'g')],[],false)+grid('상담실장별 변동 내역',['실장명','총상담단가','등급(현재)','전월 총상담단가','등급(전월)','변동','실장명','초진상담단가','전월 초진상담단가'],list.map((x,j)=>({n:j+1,x,y:f[j]})),({x,y})=>[x.n,amount(x.u),x.g,amount(x.prev),x.old,delta(x.u,x.prev,'만'),y.n,amount(y.first),amount(y.before)],[['총 상담단가',6],['초진 · 소개 제외',3]],false,'순위')
+ }
+ if(sub===2){
+ const keys=[0,1,2,6,7,3,4,5,10,13,16,27,24,25],a=[2,1,6,7,10,13,27],k=a[dayMetric]
+ return h+`<section><h2>${n}점 일별 실적</h2><select onchange="dayMetric=this.selectedIndex;draw()">${opts(a.map(j=>metricNames[j]),dayMetric)}</select>${chart(xs.map(x=>x.n.slice(-2)),[[metricNames[k],xs.map(x=>metrics(x)[k])]])}</section>`+grid('일별 상세 실적',keys.map(j=>metricNames[j]),xs,x=>keys.map(j=>show(x,j)),[],false,'일자')
+ }
+ if(sub===3){
+ const ms=range(12).map(j=>month.slice(0,5)+pad(j+1)),data=ms.filter(m=>m<=ym).map(m=>monthly(m,i)),avg=j=>data.reduce((v,x)=>v+metrics(x)[j],0)/data.length
+ return h+`<section><h2>${n}점 ${month.slice(0,4)}년 ${metricNames[metric]}</h2><select onchange="metric=this.selectedIndex;draw()">${opts(metricNames,metric)}</select><label><input type="checkbox" onchange="$('prior').hidden=!this.checked"> 전년 추이 비교</label>${chart(data.map((x,k)=>k+1+'월'),[[metricNames[metric],data.map(x=>metrics(x)[metric])]])}<div hidden id="prior">${chart(ms.map((x,k)=>k+1+'월'),[['전년도',ms.map(m=>metrics(monthly(shift(m,-12),i))[metric])]])}</div></section>`+grid('월별 실적',['평균',...ms.map(m=>m.slice(5)+'월')],metricNames.map((n,j)=>({n,j})),r=>[val(r.j,avg(r.j)),...ms.map((m,j)=>show(data[j],r.j))],[],false,'지표')
+ }
+ return h+grid(month+' 목표',['월목표','일목표'],quick.map((j,k)=>({n:metricNames[j],j,k})),({j,k})=>{const v=targets(xs[0])[k];return [val(j,v*([6,7,24,27].includes(j)?1:days(month).length)),val(j,v)]},[],false,'지표')
+}
+const forms=[['전일 달성·미달성 원인','개선 사항','근무 인력','초진 실행 전략','재진 실행 전략','소개 실행 전략','개인별 목표'],['금일 달성·미달성 원인','초진 실행 결과','재진 실행 결과','소개 실행 결과','원내 이슈','개선 사항']]
+function branchLog(){
+ const i=index(),k=i+date+form,m=date.slice(0,7),x=ledger(m,i).find(d=>d.n===date)
+ let h=tabs(['오전 보고','오후 마감 보고','추이·기록'],form,'form')
+ const saved=Object.keys(notes).filter(v=>v.startsWith(String(i))).sort().reverse()
+ if(form===2){
+ const data=ledger(month,i),ls=scope===0?data.slice(-6):scope===1?data:range(+month.slice(-2)).map(j=>monthly(month.slice(0,5)+pad(j+1),i)).map((r,j)=>({...r,n:pad(j+1)}))
+ const weeks=range(Math.ceil(data.length/6)).map(j=>data.slice(j*6,j*6+6))
+ return h+`<div class="tools">${monthBox()}${tabs(['주','월','연'],scope,'scope')}</div><small>주간은 최근 6영업일, 연간은 선택월까지의 월 합계입니다.</small>`+trends(ls,i,[[0],[3,4,5],[6],[7]],true)+`<section><h2>${month} 운영 결과</h2><p>일목표 달성 ${sum(data).met} / ${data.length}일</p><h2>다음 주 전략 후보</h2><p>${sum(data).a<sum(data).g?'미달일의 내원수와 상담단가를 분리해 확인합니다.':'목표 달성일의 상담 흐름과 이탈 사유를 대조합니다.'}</p><h2>주간 결과</h2>${weeks.map(w=>`<details><summary>${w[0].n} ~ ${w.at(-1).n} · 달성 ${sum(w).met}/${w.length}일</summary>매출 ${money(sum(w).a)}</details>`).join('')}<h2>일자별 보고 원문</h2>${saved.filter(s=>s.slice(1,8)===month).map(s=>`<details><summary>${s.slice(1,11)} ${+s.at(-1)?'마감':'오전'}</summary>${notes[s].map((v,l)=>`<p>${forms[+s.at(-1)][l]} · ${esc(v)}</p>`).join('')}</details>`).join('')||'저장한 보고가 없습니다.'}</section>`
+ }
+ h+=`<div class="tools">${dateBox()}<select onchange="if(this.value){date=this.value.slice(1,11);form=+this.value.at(-1);draw()}"><option value="">보고 선택 (${saved.length}건)</option>${saved.map(s=>`<option value="${s}">${s.slice(1,11)} · ${+s.at(-1)?'마감':'오전'}</option>`).join('')}</select></div>`
+ if(!x)return h+'<section>휴무일입니다.</section>'
+ if(form)h+=grid('일일 지표',['일목표','매출','상담단가','초진 상담단가 (소개 제외)','인','아웃','원내'],[x],r=>[r.g,r.a,amount(unitPrice(r)),amount(initial(r)),r.inn,r.out,r.add],[],false,'일자')
+ return h+`<section><h2>${places[i]}점 · ${date}</h2><small>가상 내용만 입력하세요. 새로고침 시 초기화됩니다.</small><div class="entry">${forms[form].map((n,j)=>`<label>${n}<textarea maxlength="220" id="log${j}">${esc(notes[k]?.[j]||'')}</textarea></label>`).join('')}</div><button class="primary" onclick="saveLog(false)">저장</button> <button onclick="saveLog(true)">저장 후 캡처</button> <small>${notes[k]?'저장됨':''}</small></section>`
+}
+function saveLog(capture){
+ const k=index()+date+form,vals=notes[k]=forms[form].map((_,j)=>$('log'+j).value)
+ if(capture){
+ const c=document.createElement('canvas'),ctx=c.getContext('2d'),s=places[index()]+'점 '+date+(form?' 오후 마감':' 오전')+' · 가상 보고',x=ledger(date.slice(0,7),index()).find(v=>v.n===date)
+ c.width=1200;c.height=1800;ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.font='bold 34px P';ctx.fillStyle='#60447e';ctx.fillText(s,40,60)
+ if(form){ctx.font='22px P';ctx.fillText('목표 '+x.g+'만 · 매출 '+x.a+'만 · 단가 '+amount(unitPrice(x))+' · 초진 '+amount(initial(x))+' · 인 / 아웃 / 원내 '+[x.inn,x.out,x.add].join(' / '),40,110)}
+ vals.forEach((v,j)=>{ctx.font='bold 27px P';ctx.fillText(forms[form][j],40,160+j*230);ctx.font='23px P';(v.replaceAll('\n',' ').match(/.{1,44}/gu)||[]).forEach((line,l)=>ctx.fillText(line,45,200+j*230+32*l,1100))});saveCanvas(c,s)
+ }
+ draw()
+}
+const categories=['임원 공지','총괄 실장 공지','지점 운영팀 공지']
+const notices=categories.map((_,j)=>({title:['마감 시점 보고 안내','상담 지표 검토','월간 집계 일정'][j],text:['당일과 누적 실적을 구분해 주세요.','소개 건을 제외한 초진 단가를 확인하세요.','마감일에는 지점별 합계를 대조해 주세요.'][j],category:j,done:false,read:false}))
+function noticeView(){
+ return tabs(categories,category,'category')+tabs(['진행 중','완료','전체'],statusFilter,'statusFilter')+`<section><div class="tools"><input type="search" id="search" placeholder="공지 검색" oninput="findNotice()"><button onclick="notices.forEach(x=>x.read=true);draw()">모두 읽음</button><button class="primary" onclick="$('newPost').hidden=false">＋ 공지 작성</button></div><form id="newPost" hidden onsubmit="event.preventDefault();postNotice()"><small>가상 내용만 입력하세요. 실제 발송 없이 새로고침하면 사라집니다.</small><input id="subject" required maxlength="70" placeholder="제목"><textarea id="bodyText" required placeholder="본문"></textarea><button class="primary">등록</button></form><div id="list"></div></section>`
+}
+function findNotice(){
+ const q=$('search').value.trim().toLowerCase()
+ $('list').innerHTML=notices.map((x,i)=>x.category===category&&(statusFilter===2||+x.done===statusFilter)&&(x.title+x.text).toLowerCase().includes(q)?`<details ontoggle="if(this.open){notices[${i}].read=true;badge()}"><summary>${esc(x.title)} · ${x.done?'완료':'진행 중'}</summary><p>${esc(x.text)}</p><button onclick="notices[${i}].done=!notices[${i}].done;draw()">${x.done?'다시 열기':'완료 처리'}</button><button onclick="if(confirm('이 탭의 가상 공지를 삭제할까요?')){notices.splice(${i},1);draw()}">삭제</button></details>`:'').join('')||'<p>등록된 공지가 없습니다.</p>'
+}
+function postNotice(){notices.unshift({category,title:$('subject').value,text:$('bodyText').value,read:false,done:false});statusFilter=0;draw()}
+function badge(){$('bell').textContent='알림 '+notices.filter(x=>!x.read).length}
 function go(i){page=i;draw();window.scrollTo(0,0)}
-function draw(){
- seq=0;$('heading').textContent=names[page];$('bell').textContent='알림 '+unread;
- document.querySelectorAll('aside button').forEach((b,i)=>b.classList.toggle('active',page===i));
- $('seg').style.display=page===0?'flex':'none';$('branch').hidden=$('time').hidden=[2,5].includes(page);
+function topDraw(){
+ seq=0;badge();$('heading').textContent=names[page]
+ document.querySelectorAll('aside button').forEach((b,i)=>b.classList.toggle('active',page===i))
+ const single=page===3||page===1&&sub>1
+ $('branch').options[0].hidden=single
+ if(single&&selected()<0)$('branch').value=0
+ $('branch').hidden=![0,1,3].includes(page)
+ $('time').hidden=page!==0
+ $('seg').style.display=page===0?'flex':'none'
+ $('stamp').textContent='루미엘병원 · '+(page===0?'6월 18일 · ':'')+'가상 데이터'
+ if(page===0){live();return}
+ $('view').innerHTML=page===1?branchView():page===2?noticeView():page===3?dailyReport():page===4?reports():`<section><h2>표시 설정</h2><p>표의 금액 단위는 만원입니다.</p><button onclick="unit=!unit;draw()">${unit?'단위 생략하기':'단위 표시하기'}</button></section><section><h2>데모 범위</h2><p>6월 18일은 가상의 기준일입니다. 실시간 현황의 마지막 시점과 월별 원장의 당일·누적 총매출을 맞췄습니다. 임원 보고 수기값은 이 탭의 보고용으로 별도 관리합니다. 로그인, 권한 변경, 서버, 가입 및 발송은 연결하지 않습니다.</p></section>`
+ if(page===2)findNotice()
+}
+function draw(){topDraw();document.title=names[page]+" · 루미엘병원";document.querySelectorAll("aside button").forEach((b,i)=>b.setAttribute("aria-pressed",page===i))}
+function captureDay(){
+ const t=$('t0'),copy=t.cloneNode(true);copy.id='today'
+ for(const r of copy.rows){if(r.rowIndex===0)r.lastElementChild.remove();else for(let i=0;i<4;i++)r.lastElementChild.remove()}
+ t.parentNode.append(copy);snap('today');copy.remove()
+}
+function live(){
  [...$('seg').children].forEach((b,i)=>b.classList.toggle('active',i===+staff));
  const raw=records(),b=groups(raw),d=staff&&page===0?raw:b,z=sum(b),label=staff?'실장':'지점',bands=[['당일 (18일)',4],['누적 (~18일)',4]],month=x=>[money(x.m),money(x.c),money(x.f),rate(x.f,x.m)];
  let h='';
@@ -63,32 +298,14 @@ function draw(){
  h+=grid('월마감 전망',['월목표','누적 매출','마감 예상','예상 달성률','목표 부족액','전월 실적'],d,x=>[...month(x),gap(x.f,x.m),money(x.last)],[],true,label);
  h+='<small>월말 예상은 누적 매출 ÷ 15영업일 × 25영업일로 계산한 예시입니다. 마감 전에는 당일 집계분까지만 반영합니다. 합계의 부족액은 전체 목표에서 전체 실적을 뺀 금액입니다.</small>'
  }
- if(page===1){
- const metrics=[['총매출',x=>x.g,x=>x.a],['전체 상담단가',()=>40,x=>round(x.a/x.consult)],['초진상담단가 (소개 제외)',()=>38,x=>round(x.a*.54/(x.first-x.ref))],['총 내원수',x=>round(x.g/29),x=>x.vis],['콜 내원수',()=>24,x=>x.vis-x.out],['인 내원수',()=>19,x=>x.vis-x.out-x.add],['아웃 내원수',()=>12,x=>x.out],['원내 추가 상담',()=>6,x=>x.add],['초진상담 건수',()=>23,x=>x.first],['이탈률',()=>12,x=>round(100*x.lost/x.consult)],['티켓팅률',()=>70,x=>round(100*x.ticket/x.consult)],['소개 건수',()=>5,x=>x.ref]];
- h=grid('지점별 주요 지표',b.flatMap(()=>['일목표','당일 실적','달성률 / 비율']),metrics.map(([n,g,a])=>({n,g,a})),r=>b.flatMap(x=>[r.g(x),r.a(x),r.n.endsWith('률')?r.a(x)+'%':pct(r.a(x),r.g(x))]),b.map(x=>[x.n,3]),false,'지표');
- h+='<small>단가는 만원, 내원과 상담은 건수입니다. 이탈률과 티켓팅률은 상담 건수 대비 비율이며 목표도 % 단위입니다.</small>'
- }
- if(page===2){
- h='<section><div class="row"><h2>운영 공지</h2><button onclick="unread=0;draw()">모두 읽음</button></div><div id="list"></div></section><section><h2>공지 작성 연습</h2><textarea id="note" placeholder="가상의 공지를 입력하세요."></textarea><button class="primary" onclick="addNotice()">이 화면에 추가</button> <small>외부에 전송되지 않으며 새로고침하면 초기화됩니다.</small></section>'
- }
- if(page===3){
- const lag=b.filter(x=>x.a<x.due).sort((a,b)=>b.due-b.a-(a.due-a.a)),def=lag.reduce((v,x)=>v+x.due-x.a,0);
- const cash=x=>num(x)+'만';const report=['[6월 18일 '+$('time').value+' · '+$('branch').selectedOptions[0].text+' · 가상 데이터 / 만원]','당일 매출 '+cash(z.a)+'원, 일목표 대비 '+pct(z.a,z.g)+', 시점 목표 대비 '+pct(z.a,z.due)+'.','전체 시점 부족액 '+cash(Math.max(0,z.due-z.a))+'원. 미달 지점 '+lag.length+'곳의 부족액 합계 '+cash(def)+'원.',lag.length?'우선 확인 순서  '+lag.map(x=>x.n+' '+cash(x.due-x.a)).join(' → '):'모든 지점이 시점 목표를 달성했습니다.','월 누적 '+cash(z.c)+'원, 월말 예상 '+cash(z.f)+'원 ('+pct(z.f,z.m)+').','AI앱 당일 '+z.sales+'건, 누적 '+z.total+'건 / 목표 '+z.target+'건.'].join('\n');
- h='<section><h2>일일 운영 요약</h2><p>선택된 지점과 집계 시점으로 작성한 규칙 기반 초안입니다. 수정한 내용은 화면 전환 시 초기화됩니다.</p><textarea aria-label="보고 초안" style="height:260px" id="draft">'+report+'</textarea><button class="primary" onclick="copyReport(this)">보고 복사</button></section>'
- }
- if(page===4){
- const ranked=b.slice().sort((x,y)=>y.c/y.m-x.c/x.m);
- h=grid('누적 매출 및 달성률 순위',['목표 매출','총 매출','달성률','마감 예상','전월 실적','순위'],ranked,x=>[money(x.m),money(x.c),rate(x.c,x.m),money(x.f),money(x.last),ranked.indexOf(x)+1],[],false);
- h+=grid('당일 상담단가',['총 상담단가','단가 목표','달성률','초진 (소개 포함)','초진 (소개 제외)'],b,x=>[money(round(x.a/x.consult)),40,pct(x.a/x.consult,40),money(round(x.a*.66/x.first)),money(round(x.a*.54/(x.first-x.ref)))],[],false);
- h+=grid('당일 진료 구분',['총매출','초진 (소개 포함)','재진','소개 매출'],b,x=>[money(x.a),money(round(x.a*.66)),money(x.a-round(x.a*.66)),money(round(x.a*.66)-round(x.a*.54))]);
- h+=grid('누적 처방 및 기타 매출',['처방','처방 외','제품','약침','기기','기타'],b,x=>{let v=x.c-x.pc,q=[.35,.28,.21].map(f=>round(v*f));return [x.pc,v,...q,v-q.reduce((s,a)=>s+a,0)].map(money)});
- h+=grid('누적 환불',['환불 금액','환불 건수','매출 대비'],b,x=>[money(x.r),x.rc,pct(x.r,x.c)]);
- h+=grid('당일 내원 및 상담',['인 내원','아웃 내원','원내 추가 상담','상담','이탈','이탈률','티켓팅률'],b,x=>[x.vis-x.out-x.add,x.out,x.add,x.consult,x.lost,pct(x.lost,x.consult),pct(x.ticket,x.consult)])
- }
- if(page===5)h='<section><h2>금액 표시</h2><p>표의 단위는 만원입니다.</p><button onclick="unit=!unit;draw()">'+(unit?'단위 생략하기':'단위 표시하기')+'</button></section><section><h2>데모 안내</h2><p>가상 지점과 담당자별 실적을 시간대별로 비교해 보세요. 판매 건수는 앱 사용률과 별개입니다. 로그인, 서버 연동, 알림 발송 기능은 연결하지 않았습니다.</p></section>';
  $('view').innerHTML=h;
- if(page===2)for(const v of notices){const p=document.createElement('p');p.textContent=v;$('list').append(p)}
+ $('t0').closest('section').querySelector('.row').insertAdjacentHTML('beforeend','<button onclick="captureDay()">당일 매출 캡처</button>')
 }
 async function copyReport(btn){try{await navigator.clipboard.writeText($('draft').value);btn.textContent='복사 완료'}catch{$('draft').select();btn.textContent='선택됨 · 직접 복사'}}
-$('branch').onchange=$('time').onchange=draw;draw()
+$('branch').onchange=$('time').onchange=draw;
+const initialView=new URLSearchParams(location.search).get('view')
+page=({daily:3,trend:3,monthly:4,branch:1,notice:2})[initialView]||0
+if(!Number.isInteger(page))page=0
+trendMode=+(initialView==='trend')
+draw()
 </script></html>
